@@ -7,7 +7,7 @@
 **A local-only macOS menu bar network traffic monitor.**  
 Displays live upload/download speeds and today's total traffic for the active network in the menu bar, tracking usage history by Wi-Fi SSID as well as Ethernet, PPP/PPPoE, VPN, and other primary interfaces.
 
-`v0.1.2` · `macOS 14+` · `Apple Silicon (arm64)` · `中文 / English` · `MIT`
+`v0.1.3` · `macOS 14+` · `Apple Silicon (arm64)` · `中文 / English` · `MIT`
 
 ---
 

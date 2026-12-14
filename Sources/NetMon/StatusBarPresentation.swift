@@ -10,7 +10,11 @@ final class StatusBarSummaryView: NSView {
         ofSize: 8.5,
         weight: .regular
     )
-    private static let separatorX: CGFloat = 62
+    private static let horizontalPadding: CGFloat = 1
+    private static let speedWidth: CGFloat = 56
+    private static let separatorGap: CGFloat = 3
+    private static let separatorWidth: CGFloat = 1
+    private static let separatorX = horizontalPadding + speedWidth + separatorGap
     private static let lineHeight: CGFloat = 10
     private static let maximumNetworkNameLength = 6
 
@@ -62,9 +66,9 @@ final class StatusBarSummaryView: NSView {
         drawText(
             "↑ \(uploadSpeed)",
             in: NSRect(
-                x: 3,
+                x: Self.horizontalPadding,
                 y: top,
-                width: Self.separatorX - 6,
+                width: Self.speedWidth,
                 height: Self.lineHeight
             ),
             font: Self.font,
@@ -73,9 +77,9 @@ final class StatusBarSummaryView: NSView {
         drawText(
             "↓ \(downloadSpeed)",
             in: NSRect(
-                x: 3,
+                x: Self.horizontalPadding,
                 y: top + Self.lineHeight,
-                width: Self.separatorX - 6,
+                width: Self.speedWidth,
                 height: Self.lineHeight
             ),
             font: Self.font,
@@ -83,19 +87,20 @@ final class StatusBarSummaryView: NSView {
         )
 
         let separator = NSBezierPath()
-        separator.move(to: NSPoint(x: Self.separatorX + 0.5, y: top + 1))
+        let separatorCenter = Self.separatorX + Self.separatorWidth / 2
+        separator.move(to: NSPoint(x: separatorCenter, y: top + 1))
         separator.line(
             to: NSPoint(
-                x: Self.separatorX + 0.5,
+                x: separatorCenter,
                 y: top + contentHeight - 1
             )
         )
-        separator.lineWidth = 1
+        separator.lineWidth = Self.separatorWidth
         separatorColor.setStroke()
         separator.stroke()
 
-        let usageX = Self.separatorX + 7
-        let usageWidth = max(0, bounds.width - usageX - 2)
+        let usageX = Self.separatorX + Self.separatorWidth + Self.separatorGap
+        let usageWidth = max(0, bounds.width - usageX - Self.horizontalPadding)
         drawText(
             networkName,
             in: NSRect(
@@ -116,9 +121,24 @@ final class StatusBarSummaryView: NSView {
                 width: usageWidth,
                 height: Self.lineHeight
             ),
-            font: Self.font,
+            font: usageFont(fitting: usageWidth),
             color: textColor
         )
+    }
+
+    private func usageFont(fitting availableWidth: CGFloat) -> NSFont {
+        let text = usage as NSString
+        var font = Self.font
+        while availableWidth > 1 {
+            let textWidth = text.size(withAttributes: [.font: font]).width
+            guard textWidth > availableWidth else { break }
+
+            let pointSize = font.pointSize * (availableWidth - 0.5) / textWidth
+            let smallerFont = NSFont.monospacedDigitSystemFont(ofSize: pointSize, weight: .regular)
+            guard smallerFont.pointSize < font.pointSize else { break }
+            font = smallerFont
+        }
+        return font
     }
 
     private func drawText(
@@ -149,7 +169,7 @@ final class StatusBarSummaryView: NSView {
 
 @MainActor
 final class StatusBarPresentation {
-    private static let summaryWidth: CGFloat = 104
+    private static let summaryWidth: CGFloat = 100
 
     private var summaryView: StatusBarSummaryView?
 

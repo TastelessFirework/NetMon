@@ -154,6 +154,18 @@ struct TrafficStoreTests {
         #expect(ByteCountText.string(104_857_600, compact: true) == "100 MB")
     }
 
+    @Test("Compact MB totals switch to binary GB at 1000 MB")
+    func compactMegabyteBoundary() {
+        let bytesPerMegabyte: UInt64 = 1_024 * 1_024
+        let threshold = 1_000 * bytesPerMegabyte
+
+        #expect(ByteCountText.string(threshold - 1, compact: true) == "999 MB")
+        #expect(ByteCountText.string(threshold, compact: true) == "0.98 GB")
+        #expect(ByteCountText.string(1_015 * bytesPerMegabyte, compact: true) == "0.99 GB")
+        #expect(ByteCountText.string(1_024 * bytesPerMegabyte, compact: true) == "1.0 GB")
+        #expect(ByteCountText.string(threshold) == "1000 MB")
+    }
+
     private func makeIdentity(_ ssid: String) -> NetworkIdentity {
         NetworkIdentity(
             key: "wifi:\(ssid)",

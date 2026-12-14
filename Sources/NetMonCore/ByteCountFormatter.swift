@@ -14,6 +14,14 @@ public enum ByteCountText {
             return "\(bytes) B"
         }
 
+        if compact, units[index] == "MB" {
+            if value >= 1000 {
+                return String(format: "%.2f %@", value / 1024, units[index + 1])
+            }
+            // Keep the MB value at three digits until it reaches the GB display threshold.
+            value = min(value, 999)
+        }
+
         let digits: Int
         if compact {
             digits = value < 9.95 ? 1 : 0

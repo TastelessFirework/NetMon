@@ -7,7 +7,7 @@
 **纯本地的 macOS 菜单栏网络流量统计工具。**  
 在菜单栏实时显示上传/下载速度与当前网络今日总流量，按 Wi-Fi 名称（SSID）及 Ethernet、PPP/PPPoE、VPN 等主接口分别记录历史用量。
 
-`v0.1.2` · `macOS 14+` · `Apple Silicon (arm64)` · `中文 / English` · `MIT`
+`v0.1.3` · `macOS 14+` · `Apple Silicon (arm64)` · `中文 / English` · `MIT`
 
 ---
 
